@@ -1,0 +1,258 @@
+/* ── Reset & base ─────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #eee;
+}
+
+/* ── Container ────────────────────────────────────────────── */
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  padding: 40px 32px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 24px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+h1 {
+  font-size: 2.4rem;
+  font-weight: 700;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  background: linear-gradient(90deg, #e94560, #0f3460, #e94560);
+  background-size: 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 4s linear infinite;
+}
+
+@keyframes shimmer {
+  0%   { background-position: 0% }
+  100% { background-position: 200% }
+}
+
+/* ── Scoreboard ───────────────────────────────────────────── */
+.scoreboard {
+  display: flex;
+  gap: 16px;
+}
+
+.score-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 14px 24px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  min-width: 90px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.score-card.active-turn {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(233, 69, 96, 0.4);
+  border-color: rgba(233, 69, 96, 0.6);
+}
+
+.score-symbol {
+  font-size: 1.8rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.score-symbol.x  { color: #e94560; }
+.score-symbol.o  { color: #4fc3f7; }
+.score-symbol.draw { color: #aaa; font-size: 1.4rem; }
+
+.score-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #aaa;
+}
+
+.score-value {
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+/* ── Status bar ───────────────────────────────────────────── */
+.status-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 32px;
+}
+
+.status-indicator {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #e94560;
+  box-shadow: 0 0 8px #e94560;
+  transition: background 0.3s, box-shadow 0.3s;
+  flex-shrink: 0;
+}
+
+.status-indicator.o-turn {
+  background: #4fc3f7;
+  box-shadow: 0 0 8px #4fc3f7;
+}
+
+.status-indicator.game-over {
+  background: #ffd700;
+  box-shadow: 0 0 12px #ffd700;
+  animation: pulse 0.8s ease-in-out infinite alternate;
+}
+
+@keyframes pulse {
+  from { transform: scale(1);   opacity: 1; }
+  to   { transform: scale(1.4); opacity: 0.7; }
+}
+
+.status-text {
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  min-width: 220px;
+  text-align: center;
+}
+
+/* ── Board ────────────────────────────────────────────────── */
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 110px);
+  grid-template-rows:    repeat(3, 110px);
+  gap: 10px;
+}
+
+.cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.06);
+  border: 2px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  font-size: 3rem;
+  font-weight: 900;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.15s, transform 0.1s, border-color 0.15s;
+  position: relative;
+  overflow: hidden;
+}
+
+.cell:hover:not(.taken):not(.board-locked) {
+  background: rgba(255, 255, 255, 0.13);
+  border-color: rgba(255, 255, 255, 0.3);
+  transform: scale(1.04);
+}
+
+.cell.taken {
+  cursor: default;
+}
+
+/* Symbol colours */
+.cell.x { color: #e94560; }
+.cell.o { color: #4fc3f7; }
+
+/* Pop-in animation when a cell is claimed */
+.cell.pop {
+  animation: pop 0.25s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+
+@keyframes pop {
+  0%   { transform: scale(0.5); opacity: 0.4; }
+  70%  { transform: scale(1.15); }
+  100% { transform: scale(1);   opacity: 1; }
+}
+
+/* Winning cells highlight */
+.cell.winner {
+  background: rgba(255, 215, 0, 0.18);
+  border-color: #ffd700;
+  box-shadow: 0 0 16px rgba(255, 215, 0, 0.5);
+  animation: winner-glow 0.6s ease-in-out infinite alternate;
+}
+
+@keyframes winner-glow {
+  from { box-shadow: 0 0 10px rgba(255, 215, 0, 0.4); }
+  to   { box-shadow: 0 0 28px rgba(255, 215, 0, 0.9); }
+}
+
+/* Lock the board visually when game is over */
+.board.locked .cell:not(.winner) {
+  opacity: 0.45;
+}
+
+/* ── Buttons ──────────────────────────────────────────────── */
+.controls {
+  display: flex;
+  gap: 14px;
+}
+
+button {
+  padding: 12px 28px;
+  border: none;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s, filter 0.15s;
+}
+
+#restart-btn {
+  background: linear-gradient(135deg, #e94560, #c0392b);
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(233, 69, 96, 0.45);
+}
+
+#reset-scores-btn {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ccc;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.15);
+}
+
+button:active {
+  transform: translateY(0);
+  filter: brightness(0.95);
+}
+
+/* ── Responsive ───────────────────────────────────────────── */
+@media (max-width: 420px) {
+  .board {
+    grid-template-columns: repeat(3, 88px);
+    grid-template-rows:    repeat(3, 88px);
+    gap: 8px;
+  }
+
+  .cell { font-size: 2.4rem; }
+
+  h1 { font-size: 1.8rem; }
+
+  .score-card { padding: 10px 16px; min-width: 72px; }
+}
