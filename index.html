@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tic Tac Toe</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="container">
+    <h1>Tic Tac Toe</h1>
+
+    <div class="scoreboard">
+      <div class="score-card" id="score-x">
+        <span class="score-symbol x">X</span>
+        <span class="score-label">Player 1</span>
+        <span class="score-value" id="wins-x">0</span>
+      </div>
+      <div class="score-card draws">
+        <span class="score-symbol draw">~</span>
+        <span class="score-label">Draws</span>
+        <span class="score-value" id="draws">0</span>
+      </div>
+      <div class="score-card" id="score-o">
+        <span class="score-symbol o">O</span>
+        <span class="score-label">Player 2</span>
+        <span class="score-value" id="wins-o">0</span>
+      </div>
+    </div>
+
+    <div class="status-bar">
+      <div class="status-indicator" id="status-indicator"></div>
+      <p class="status-text" id="status-text">Player 1's turn (X)</p>
+    </div>
+
+    <div class="board" id="board">
+      <div class="cell" data-index="0"></div>
+      <div class="cell" data-index="1"></div>
+      <div class="cell" data-index="2"></div>
+      <div class="cell" data-index="3"></div>
+      <div class="cell" data-index="4"></div>
+      <div class="cell" data-index="5"></div>
+      <div class="cell" data-index="6"></div>
+      <div class="cell" data-index="7"></div>
+      <div class="cell" data-index="8"></div>
+    </div>
+
+    <div class="controls">
+      <button id="restart-btn">New Game</button>
+      <button id="reset-scores-btn">Reset Scores</button>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
