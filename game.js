@@ -1,6 +1,9 @@
 /**
  * Tic Tac Toe — two players, same browser
  * Player 1 = X  |  Player 2 = O
+ *
+ * After each move the UI reminds the current player to hand
+ * the mouse/device to the other player.
  */
 
 // ── Winning combinations ──────────────────────────────────────────────────────
@@ -16,25 +19,26 @@ const WIN_COMBOS = [
 ];
 
 // ── DOM references ────────────────────────────────────────────────────────────
-const cells        = document.querySelectorAll('.cell');
-const board        = document.getElementById('board');
-const statusText   = document.getElementById('status-text');
-const statusDot    = document.getElementById('status-indicator');
-const winsXEl      = document.getElementById('wins-x');
-const winsOEl      = document.getElementById('wins-o');
-const drawsEl      = document.getElementById('draws');
-const scoreCardX   = document.getElementById('score-x');
-const scoreCardO   = document.getElementById('score-o');
-const restartBtn   = document.getElementById('restart-btn');
+const cells         = document.querySelectorAll('.cell');
+const board         = document.getElementById('board');
+const statusText    = document.getElementById('status-text');
+const statusDot     = document.getElementById('status-indicator');
+const passNudge     = document.getElementById('pass-nudge');
+const winsXEl       = document.getElementById('wins-x');
+const winsOEl       = document.getElementById('wins-o');
+const drawsEl       = document.getElementById('draws');
+const scoreCardX    = document.getElementById('score-x');
+const scoreCardO    = document.getElementById('score-o');
+const restartBtn    = document.getElementById('restart-btn');
 const resetScoreBtn = document.getElementById('reset-scores-btn');
 
 // ── Game state ────────────────────────────────────────────────────────────────
-let boardState;   // array of 9: null | 'X' | 'O'
-let currentPlayer;
+let boardState;    // array[9]: null | 'X' | 'O'
+let currentPlayer; // 'X' or 'O'
 let gameOver;
 let scores = { X: 0, O: 0, draw: 0 };
 
-// ── Initialise / restart ──────────────────────────────────────────────────────
+// ── Initialise / restart a round ─────────────────────────────────────────────
 function initGame() {
   boardState    = Array(9).fill(null);
   currentPlayer = 'X';
@@ -42,10 +46,11 @@ function initGame() {
 
   cells.forEach(cell => {
     cell.textContent = '';
-    cell.className   = 'cell';          // wipe all state classes
+    cell.className   = 'cell'; // wipe all state classes
   });
 
   board.classList.remove('locked');
+  passNudge.textContent = '';
   updateStatus();
   updateScoreHighlight();
 }
@@ -55,7 +60,7 @@ function handleCellClick(e) {
   const cell  = e.currentTarget;
   const index = parseInt(cell.dataset.index, 10);
 
-  // Ignore if game over or cell already taken
+  // Ignore if game is over or cell already taken
   if (gameOver || boardState[index] !== null) return;
 
   // Place the mark
@@ -74,11 +79,18 @@ function handleCellClick(e) {
   } else if (boardState.every(v => v !== null)) {
     endGame('draw');
   } else {
-    // Switch player
+    // Switch player and prompt the hand-off
     currentPlayer = currentPlayer === 'X' ? 'O' : 'X';
     updateStatus();
     updateScoreHighlight();
+    showPassNudge();
   }
+}
+
+// ── Show the "pass the mouse" reminder ───────────────────────────────────────
+function showPassNudge() {
+  const nextLabel = currentPlayer === 'X' ? 'Player 1' : 'Player 2';
+  passNudge.textContent = `🖱️  Hand the mouse to ${nextLabel}!`;
 }
 
 // ── Check for a winning combination ──────────────────────────────────────────
@@ -94,6 +106,7 @@ function getWinCombo() {
 function endGame(result, winCombo = []) {
   gameOver = true;
   board.classList.add('locked');
+  passNudge.textContent = ''; // no hand-off needed — game is done
 
   if (result === 'win') {
     const winner      = currentPlayer;
@@ -115,19 +128,19 @@ function endGame(result, winCombo = []) {
     statusDot.className    = 'status-indicator game-over';
   }
 
-  // Remove active-turn highlight from both cards
+  // Remove active-turn highlight from both score cards
   scoreCardX.classList.remove('active-turn');
   scoreCardO.classList.remove('active-turn');
 }
 
-// ── Update the status bar ─────────────────────────────────────────────────────
+// ── Update the status bar text & dot ─────────────────────────────────────────
 function updateStatus() {
   if (currentPlayer === 'X') {
     statusText.textContent = "Player 1's turn  (X)";
-    statusDot.className    = 'status-indicator';          // red dot
+    statusDot.className    = 'status-indicator';         // red dot
   } else {
     statusText.textContent = "Player 2's turn  (O)";
-    statusDot.className    = 'status-indicator o-turn';   // blue dot
+    statusDot.className    = 'status-indicator o-turn';  // blue dot
   }
 }
 
@@ -158,8 +171,6 @@ resetScoreBtn.addEventListener('click', () => {
   initGame();
 });
 
-// ── Attach cell listeners ─────────────────────────────────────────────────────
+// ── Attach cell listeners & kick off the first game ───────────────────────────
 cells.forEach(cell => cell.addEventListener('click', handleCellClick));
-
-// ── Kick off the first game ───────────────────────────────────────────────────
 initGame();

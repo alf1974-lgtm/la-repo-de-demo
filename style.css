@@ -20,7 +20,7 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 28px;
+  gap: 24px;
   padding: 40px 32px;
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.1);
@@ -34,7 +34,7 @@ h1 {
   font-weight: 700;
   letter-spacing: 4px;
   text-transform: uppercase;
-  background: linear-gradient(90deg, #e94560, #0f3460, #e94560);
+  background: linear-gradient(90deg, #e94560, #4fc3f7, #e94560);
   background-size: 200%;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -62,13 +62,19 @@ h1 {
   background: rgba(255, 255, 255, 0.07);
   border: 1px solid rgba(255, 255, 255, 0.1);
   min-width: 90px;
-  transition: transform 0.2s, box-shadow 0.2s;
+  transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
 }
 
+/* Active player card lifts up */
 .score-card.active-turn {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 24px rgba(233, 69, 96, 0.4);
-  border-color: rgba(233, 69, 96, 0.6);
+  transform: translateY(-5px);
+  box-shadow: 0 8px 24px rgba(233, 69, 96, 0.45);
+  border-color: rgba(233, 69, 96, 0.65);
+}
+
+.score-card#score-o.active-turn {
+  box-shadow: 0 8px 24px rgba(79, 195, 247, 0.45);
+  border-color: rgba(79, 195, 247, 0.65);
 }
 
 .score-symbol {
@@ -77,8 +83,8 @@ h1 {
   line-height: 1;
 }
 
-.score-symbol.x  { color: #e94560; }
-.score-symbol.o  { color: #4fc3f7; }
+.score-symbol.x    { color: #e94560; }
+.score-symbol.o    { color: #4fc3f7; }
 .score-symbol.draw { color: #aaa; font-size: 1.4rem; }
 
 .score-label {
@@ -131,8 +137,18 @@ h1 {
   font-size: 1rem;
   font-weight: 600;
   letter-spacing: 0.5px;
-  min-width: 220px;
+  min-width: 230px;
   text-align: center;
+}
+
+/* ── "Pass the mouse" nudge ───────────────────────────────── */
+.pass-nudge {
+  font-size: 0.82rem;
+  color: #aaa;
+  letter-spacing: 0.4px;
+  min-height: 1.2em;   /* reserve space so layout doesn't jump */
+  text-align: center;
+  transition: opacity 0.3s;
 }
 
 /* ── Board ────────────────────────────────────────────────── */
@@ -159,10 +175,19 @@ h1 {
   overflow: hidden;
 }
 
-.cell:hover:not(.taken):not(.board-locked) {
+/* Hover only on empty cells when the board is not locked */
+.cell:hover:not(.taken):not(.board-locked *) {
   background: rgba(255, 255, 255, 0.13);
   border-color: rgba(255, 255, 255, 0.3);
   transform: scale(1.04);
+}
+
+/* Suppress hover when board is locked */
+.board.locked .cell:hover {
+  transform: none;
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.12);
+  cursor: default;
 }
 
 .cell.taken {
@@ -197,7 +222,7 @@ h1 {
   to   { box-shadow: 0 0 28px rgba(255, 215, 0, 0.9); }
 }
 
-/* Lock the board visually when game is over */
+/* Dim non-winning cells when game is over */
 .board.locked .cell:not(.winner) {
   opacity: 0.45;
 }
