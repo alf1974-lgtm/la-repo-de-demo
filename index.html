@@ -11,6 +11,7 @@
   <div class="container">
     <h1>Tic Tac Toe</h1>
 
+    <!-- Scoreboard -->
     <div class="scoreboard">
       <div class="score-card" id="score-x">
         <span class="score-symbol x">X</span>
@@ -29,11 +30,16 @@
       </div>
     </div>
 
+    <!-- Status bar -->
     <div class="status-bar">
       <div class="status-indicator" id="status-indicator"></div>
       <p class="status-text" id="status-text">Player 1's turn (X)</p>
     </div>
 
+    <!-- "Pass the mouse" nudge shown after each move -->
+    <p class="pass-nudge" id="pass-nudge"></p>
+
+    <!-- 3×3 board -->
     <div class="board" id="board">
       <div class="cell" data-index="0"></div>
       <div class="cell" data-index="1"></div>
@@ -46,6 +52,7 @@
       <div class="cell" data-index="8"></div>
     </div>
 
+    <!-- Controls -->
     <div class="controls">
       <button id="restart-btn">New Game</button>
       <button id="reset-scores-btn">Reset Scores</button>
