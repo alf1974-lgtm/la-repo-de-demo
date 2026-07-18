@@ -3,53 +3,107 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tic Tac Toe</title>
+  <title>Tetroggleable</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
-  <div class="container">
-    <h1>Tic Tac Toe</h1>
-
-    <div class="scoreboard">
-      <div class="score-card" id="score-x">
-        <span class="score-symbol x">X</span>
-        <span class="score-label">Player 1</span>
-        <span class="score-value" id="wins-x">0</span>
+  <!-- ── Overlay screens ─────────────────────────────────────────────────── -->
+  <div id="screen-start" class="overlay">
+    <div class="overlay-box">
+      <h1 class="game-title">Tetroggleable</h1>
+      <p class="tagline">Tetris · Boggle · Scrabble — all in one</p>
+      <div class="how-to">
+        <h3>How to Play</h3>
+        <ul>
+          <li><kbd>←</kbd> <kbd>→</kbd> Move piece left / right</li>
+          <li><kbd>↑</kbd> Rotate piece</li>
+          <li><kbd>↓</kbd> Soft drop</li>
+          <li><kbd>Space</kbd> Hard drop</li>
+          <li><strong>Type a word</strong> to remove matching letter-blocks from the board</li>
+          <li><kbd>Enter</kbd> Submit word &nbsp;|&nbsp; <kbd>Backspace</kbd> Delete last letter</li>
+        </ul>
+        <h3 style="margin-top:14px">Bonus Tiles</h3>
+        <div class="bonus-legend">
+          <span class="tile-demo dl">DL</span> Double Letter
+          <span class="tile-demo tl">TL</span> Triple Letter
+          <span class="tile-demo dw">DW</span> Double Word
+          <span class="tile-demo tw">TW</span> Triple Word
+        </div>
+        <p style="margin-top:8px;font-size:.85rem;color:#aaa">Words of 7+ letters score double. Clear a row for +10 pts.</p>
       </div>
-      <div class="score-card draws">
-        <span class="score-symbol draw">~</span>
-        <span class="score-label">Draws</span>
-        <span class="score-value" id="draws">0</span>
+      <button id="btn-start" class="btn-primary">Start Game</button>
+    </div>
+  </div>
+
+  <div id="screen-gameover" class="overlay hidden">
+    <div class="overlay-box">
+      <h2>Game Over</h2>
+      <p id="go-score" class="go-score"></p>
+      <button id="btn-restart" class="btn-primary">Play Again</button>
+    </div>
+  </div>
+
+  <!-- ── Main layout ──────────────────────────────────────────────────────── -->
+  <div id="app">
+
+    <!-- Left panel -->
+    <aside class="panel panel-left">
+      <div class="panel-section">
+        <div class="label">Score</div>
+        <div id="score-display" class="big-number">0</div>
       </div>
-      <div class="score-card" id="score-o">
-        <span class="score-symbol o">O</span>
-        <span class="score-label">Player 2</span>
-        <span class="score-value" id="wins-o">0</span>
+      <div class="panel-section">
+        <div class="label">Level</div>
+        <div id="level-display" class="big-number">1</div>
       </div>
-    </div>
+      <div class="panel-section">
+        <div class="label">Lines</div>
+        <div id="lines-display" class="big-number">0</div>
+      </div>
+      <div class="panel-section">
+        <div class="label">Next</div>
+        <canvas id="canvas-next" width="120" height="120"></canvas>
+      </div>
+      <div class="panel-section">
+        <button id="btn-pause" class="btn-secondary">Pause</button>
+        <button id="btn-quit"  class="btn-secondary" style="margin-top:8px">Quit</button>
+      </div>
+    </aside>
 
-    <div class="status-bar">
-      <div class="status-indicator" id="status-indicator"></div>
-      <p class="status-text" id="status-text">Player 1's turn (X)</p>
-    </div>
+    <!-- Board -->
+    <main class="board-wrap">
+      <canvas id="canvas-board" width="300" height="600"></canvas>
+    </main>
 
-    <div class="board" id="board">
-      <div class="cell" data-index="0"></div>
-      <div class="cell" data-index="1"></div>
-      <div class="cell" data-index="2"></div>
-      <div class="cell" data-index="3"></div>
-      <div class="cell" data-index="4"></div>
-      <div class="cell" data-index="5"></div>
-      <div class="cell" data-index="6"></div>
-      <div class="cell" data-index="7"></div>
-      <div class="cell" data-index="8"></div>
-    </div>
+    <!-- Right panel -->
+    <aside class="panel panel-right">
+      <div class="panel-section">
+        <div class="label">Word Input</div>
+        <div id="word-display" class="word-display">
+          <span id="word-text"></span><span class="cursor">|</span>
+        </div>
+        <div id="word-feedback" class="word-feedback"></div>
+      </div>
+      <div class="panel-section">
+        <div class="label">Last Word</div>
+        <div id="last-word" class="last-word">—</div>
+        <div id="last-score" class="last-score"></div>
+      </div>
+      <div class="panel-section bonus-legend-panel">
+        <div class="label">Bonus Tiles</div>
+        <div class="bonus-row"><span class="tile-demo dl">DL</span><span>Double Letter</span></div>
+        <div class="bonus-row"><span class="tile-demo tl">TL</span><span>Triple Letter</span></div>
+        <div class="bonus-row"><span class="tile-demo dw">DW</span><span>Double Word</span></div>
+        <div class="bonus-row"><span class="tile-demo tw">TW</span><span>Triple Word</span></div>
+        <div class="bonus-row"><span class="tile-demo plain">A</span><span>7+ letters = ×2</span></div>
+      </div>
+      <div class="panel-section">
+        <div class="label">Scrabble Values</div>
+        <div id="scrabble-ref" class="scrabble-ref"></div>
+      </div>
+    </aside>
 
-    <div class="controls">
-      <button id="restart-btn">New Game</button>
-      <button id="reset-scores-btn">Reset Scores</button>
-    </div>
   </div>
 
   <script src="game.js"></script>
