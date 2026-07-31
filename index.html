@@ -3,53 +3,90 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tic Tac Toe</title>
+  <title>Tetris</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
-  <div class="container">
-    <h1>Tic Tac Toe</h1>
+  <div class="wrapper">
 
-    <div class="scoreboard">
-      <div class="score-card" id="score-x">
-        <span class="score-symbol x">X</span>
-        <span class="score-label">Player 1</span>
-        <span class="score-value" id="wins-x">0</span>
+    <!-- Left panel -->
+    <aside class="panel panel-left">
+      <div class="info-box">
+        <span class="info-label">Score</span>
+        <span class="info-value" id="score">0</span>
       </div>
-      <div class="score-card draws">
-        <span class="score-symbol draw">~</span>
-        <span class="score-label">Draws</span>
-        <span class="score-value" id="draws">0</span>
+      <div class="info-box">
+        <span class="info-label">Best</span>
+        <span class="info-value" id="best">0</span>
       </div>
-      <div class="score-card" id="score-o">
-        <span class="score-symbol o">O</span>
-        <span class="score-label">Player 2</span>
-        <span class="score-value" id="wins-o">0</span>
+      <div class="info-box">
+        <span class="info-label">Level</span>
+        <span class="info-value" id="level">1</span>
       </div>
-    </div>
+      <div class="info-box">
+        <span class="info-label">Lines</span>
+        <span class="info-value" id="lines">0</span>
+      </div>
+    </aside>
 
-    <div class="status-bar">
-      <div class="status-indicator" id="status-indicator"></div>
-      <p class="status-text" id="status-text">Player 1's turn (X)</p>
-    </div>
+    <!-- Main game area -->
+    <main class="game-area">
+      <h1 class="title">TETRIS</h1>
+      <div class="canvas-wrapper">
+        <canvas id="board" width="300" height="600"></canvas>
+        <!-- Overlays -->
+        <div class="overlay" id="overlay-start">
+          <p class="overlay-title">TETRIS</p>
+          <p class="overlay-sub">Press <kbd>Enter</kbd> or tap<br><strong>START</strong> to play</p>
+          <button class="btn-start" id="btn-start">START</button>
+        </div>
+        <div class="overlay hidden" id="overlay-pause">
+          <p class="overlay-title">PAUSED</p>
+          <p class="overlay-sub">Press <kbd>P</kbd> or tap<br><strong>RESUME</strong></p>
+          <button class="btn-start" id="btn-resume">RESUME</button>
+        </div>
+        <div class="overlay hidden" id="overlay-gameover">
+          <p class="overlay-title">GAME OVER</p>
+          <p class="overlay-sub" id="gameover-score"></p>
+          <button class="btn-start" id="btn-restart">PLAY AGAIN</button>
+        </div>
+      </div>
 
-    <div class="board" id="board">
-      <div class="cell" data-index="0"></div>
-      <div class="cell" data-index="1"></div>
-      <div class="cell" data-index="2"></div>
-      <div class="cell" data-index="3"></div>
-      <div class="cell" data-index="4"></div>
-      <div class="cell" data-index="5"></div>
-      <div class="cell" data-index="6"></div>
-      <div class="cell" data-index="7"></div>
-      <div class="cell" data-index="8"></div>
-    </div>
+      <!-- Mobile controls -->
+      <div class="mobile-controls">
+        <div class="mobile-row">
+          <button class="mc-btn" id="mc-rotate" aria-label="Rotate">&#8635;</button>
+        </div>
+        <div class="mobile-row">
+          <button class="mc-btn" id="mc-left"  aria-label="Left">&#9664;</button>
+          <button class="mc-btn" id="mc-down"  aria-label="Down">&#9660;</button>
+          <button class="mc-btn" id="mc-right" aria-label="Right">&#9654;</button>
+        </div>
+        <div class="mobile-row">
+          <button class="mc-btn mc-btn--wide" id="mc-drop" aria-label="Hard drop">DROP</button>
+        </div>
+      </div>
+    </main>
 
-    <div class="controls">
-      <button id="restart-btn">New Game</button>
-      <button id="reset-scores-btn">Reset Scores</button>
-    </div>
+    <!-- Right panel -->
+    <aside class="panel panel-right">
+      <div class="info-box">
+        <span class="info-label">Next</span>
+        <canvas id="next" width="120" height="120"></canvas>
+      </div>
+      <div class="info-box" style="margin-top:auto;">
+        <span class="info-label">Controls</span>
+        <ul class="controls-list">
+          <li><kbd>←</kbd><kbd>→</kbd> Move</li>
+          <li><kbd>↑</kbd> Rotate</li>
+          <li><kbd>↓</kbd> Soft drop</li>
+          <li><kbd>Space</kbd> Hard drop</li>
+          <li><kbd>P</kbd> Pause</li>
+        </ul>
+      </div>
+    </aside>
+
   </div>
 
   <script src="game.js"></script>
